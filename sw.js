@@ -1,6 +1,6 @@
 // AdvanceNet - service worker (offline support).
 // Bump CACHE_VERSION whenever you update any of the files below.
-const CACHE_VERSION = 'advancenet-v4.0.1';
+const CACHE_VERSION = 'advancenet-v4.0.2';
 const ASSETS = [
   './',
   './index.html',

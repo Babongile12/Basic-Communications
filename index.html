@@ -1158,6 +1158,12 @@
         #clientListContainer { overflow-x:auto; -webkit-overflow-scrolling:touch; }
         #clientListContainer table { min-width:560px; }
         #clientListContainer th, #clientListContainer td { white-space:nowrap; }
+        .device-banner { display:none; background:linear-gradient(135deg,#17428c55,#0b1f4555); border:1px solid #2450a0; border-radius:12px; padding:12px 14px; margin-bottom:12px; font-size:14px; line-height:1.5; }
+        .device-mode .device-banner { display:block; }
+        .device-mode .identity-block { display:none; }
+        .pick-search { width:100%; padding:11px 14px; margin-bottom:10px; border:2px solid var(--border); border-radius:10px; background:var(--bg); color:var(--text); font-size:16px; font-family:inherit; }
+        #pickClientList { max-height:48vh; overflow-y:auto; margin-bottom:10px; }
+        .row-add { padding:2px 8px; font-size:12px; margin-left:6px; }
     </style>
 </head>
 <body>
@@ -1248,7 +1254,7 @@
 
             <section class="page active" id="page-dashboard">
                 <div class="hero"><h2>Welcome back</h2><p id="heroSub">Your clients and devices, encrypted and synced.</p>
-                    <div class="row" style="margin-top:14px;"><button class="btn btn-primary" onclick="showPage('clients');openAddClientModal()">➕ New client</button><button class="btn btn-secondary" onclick="showPage('clients')">View clients</button></div></div>
+                    <div class="row" style="margin-top:14px;"><button class="btn btn-primary" onclick="showPage('clients');openAddClientModal()">➕ New client</button><button class="btn btn-secondary" onclick="openAddDevicePicker()">📱 Add device</button><button class="btn btn-secondary" onclick="showPage('clients')">View clients</button></div></div>
 <!-- STATS -->
             <div class="stats no-print" id="statsContainer">
                 <div class="stat-card">
@@ -1280,6 +1286,7 @@
             <div class="search-bar no-print">
                 <input type="text" id="searchInput" placeholder="🔍 Search clients by name, phone, or address..." oninput="renderClientList()">
                 <button class="btn btn-primary" onclick="openAddClientModal()">➕ New</button>
+                <button class="btn btn-secondary" onclick="openAddDevicePicker()">📱 Add device</button>
                 <button class="btn btn-secondary" onclick="document.getElementById('searchInput').value='';renderClientList();">✖</button>
             </div>
 <!-- CLIENT TABLE -->
@@ -1321,6 +1328,8 @@
                     </div>
                     <form id="clientForm" onsubmit="saveClient(event)">
                         <input type="hidden" id="editClientId" value="">
+                        <div class="device-banner" id="deviceBanner"></div>
+                        <div class="identity-block">
 
                         <div class="form-row">
                             <div class="form-group">
@@ -1352,6 +1361,8 @@
                                     <option value="">-- Select a client --</option>
                                 </select>
                             </div>
+                        </div>
+
                         </div>
 
                         <hr style="border-color:var(--border);margin:12px 0;">
@@ -1459,6 +1470,19 @@
             </div>
 
             <!-- VIEW CLIENT MODAL -->
+            <!-- PICK CLIENT FOR NEW DEVICE -->
+            <div class="modal-overlay" id="pickClientModal">
+                <div class="modal" style="max-width:460px;">
+                    <div class="modal-header">
+                        <h3>Add device: choose client</h3>
+                        <button class="modal-close" onclick="closeModal('pickClientModal')">✕</button>
+                    </div>
+                    <input type="text" id="pickClientSearch" class="pick-search" placeholder="🔍 Search by name, phone or address" autocomplete="off" oninput="renderPickList()">
+                    <div id="pickClientList"></div>
+                    <button type="button" class="btn btn-secondary btn-block" onclick="closeModal('pickClientModal');openAddClientModal()">➕ New client instead</button>
+                </div>
+            </div>
+
             <div class="modal-overlay" id="viewModal">
                 <div class="modal" style="max-width: 800px;">
                     <div class="modal-header">
@@ -1481,6 +1505,7 @@
                     </div>
 
                     <div id="viewDevices" class="tab-content active">
+                        <button class="btn btn-primary btn-sm no-print" style="margin-bottom:10px;" onclick="addDeviceFromView()">➕ Add new device</button>
                         <div id="viewDevicesList"></div>
                     </div>
 
@@ -1973,6 +1998,7 @@
                     <td>
                         ${deviceBadges || 'No devices'}
                         ${deviceCount > 0 ? `<span class="text-muted" style="font-size:11px;">(${deviceCount})</span>` : ''}
+                        <button class="btn btn-secondary btn-sm row-add no-print" title="Add device" onclick="event.stopPropagation();openAddDevice(${c.id})">➕</button>
                     </td>
                     <td style="font-size:12px;color:var(--text-light);">${lastEdit}</td>
                 </tr>
@@ -2008,12 +2034,63 @@
     // ==================== CLIENT CRUD ===========================
     // ============================================================
 
+    let deviceOnlyMode = false, returnToViewId = null;
+
+    // Step 1: pick (search) an existing client
+    function openAddDevicePicker() {
+        if (!loadData().clients.length) { alert('No clients yet. Add your first client first.'); openAddClientModal(); return; }
+        document.getElementById('pickClientSearch').value = '';
+        renderPickList();
+        document.getElementById('pickClientModal').classList.add('active');
+        setTimeout(() => document.getElementById('pickClientSearch').focus(), 50);
+    }
+
+    function renderPickList() {
+        const q = document.getElementById('pickClientSearch').value.toLowerCase().trim();
+        const list = loadData().clients.filter(c => !q || [c.name, c.phone, c.address].some(v => String(v || '').toLowerCase().includes(q)))
+            .sort((a, b) => String(a.name).localeCompare(String(b.name)));
+        document.getElementById('pickClientList').innerHTML = list.length
+            ? list.map(c => '<div class="recent-item" onclick="openAddDevice(' + c.id + ')"><div><b>' + escapeHtml(c.name) + '</b><br><small>' + escapeHtml(c.phone || '') + (c.address ? ' · ' + escapeHtml(c.address) : '') + '</small></div><small>' + (c.devices || []).length + ' devices</small></div>').join('')
+            : '<p class="text-muted" style="padding:8px 2px;">No client matches. Use "New client instead" below.</p>';
+    }
+
+    // Step 2: device form for that client, with no need to retype their details
+    function openAddDevice(clientId, fromView = false) {
+        const client = loadData().clients.find(c => c.id === clientId);
+        if (!client) { alert('Client not found!'); return; }
+        closeModal('pickClientModal');
+        openAddClientModal();
+        deviceOnlyMode = true;
+        returnToViewId = fromView ? clientId : null;
+        document.getElementById('clientModal').classList.add('device-mode');
+        document.getElementById('clientModalTitle').textContent = 'Add device';
+        document.querySelector('#clientForm button[type=submit]').textContent = '💾 Save device';
+        document.querySelector('.device-section > label').textContent = 'Device details';
+        document.getElementById('isExistingClient').checked = true;
+        document.getElementById('existingClientDropdown').value = String(clientId);
+        ['clientName', 'clientPhone', 'clientAddress'].forEach(id => { document.getElementById(id).disabled = true; });
+        const n = (client.devices || []).length;
+        document.getElementById('deviceBanner').innerHTML = '👤 <b>' + escapeHtml(client.name) + '</b><br><small>' + escapeHtml(client.phone || '') + ' · ' + n + (n === 1 ? ' device' : ' devices') + ' saved already</small>';
+    }
+
+    function addDeviceFromView() {
+        if (!currentViewClientId) return;
+        const id = currentViewClientId;
+        closeModal('viewModal');
+        openAddDevice(id, true);
+    }
+
     function openAddClientModal(clientId = null) {
         const modal = document.getElementById('clientModal');
         const title = document.getElementById('clientModalTitle');
         const form = document.getElementById('clientForm');
 
         form.reset();
+        deviceOnlyMode = false; returnToViewId = null;
+        modal.classList.remove('device-mode');
+        document.querySelector('#clientForm button[type=submit]').textContent = '💾 Save Client';
+        document.querySelector('.device-section > label').textContent = 'Add Device (optional)';
+        ['clientName', 'clientPhone', 'clientAddress'].forEach(id => { document.getElementById(id).disabled = false; });
         document.getElementById('editClientId').value = '';
         document.getElementById('isExistingClient').checked = false;
         document.getElementById('existingClientSelect').classList.add('hidden');
@@ -2166,6 +2243,11 @@
             }
         }
 
+        if (deviceOnlyMode && !device) {
+            alert('Fill in the device details first: WiFi needs a network name and password, a camera needs a model or IP, a laptop needs a model or serial.');
+            return;
+        }
+
         const notes = document.getElementById('clientNotes').value.trim();
         const now = new Date().toISOString();
 
@@ -2224,8 +2306,16 @@
 
             targetClient.lastEdited = now;
             saveData(data);
-            alert('✅ Client saved!');
             closeModal('clientModal');
+            if (deviceOnlyMode) {
+                const backTo = returnToViewId;
+                const again = confirm('✅ Device added to ' + targetClient.name + '.\n\nAdd another device for ' + targetClient.name + '?');
+                deviceOnlyMode = false; returnToViewId = null;
+                if (again) { openAddDevice(targetClient.id, !!backTo); return; }
+                if (backTo) viewClient(backTo);
+            } else {
+                alert('✅ Client saved!');
+            }
             renderClientList();
             updateStatsAndUI();
             populateExistingClientDropdown();
