@@ -1,15 +1,15 @@
 // AdvanceNet - service worker (offline support).
 // Bump CACHE_VERSION whenever you update any of the files below.
-const CACHE_VERSION = 'advancenet-v4.0.0';
+const CACHE_VERSION = 'advancenet-v4.0.1';
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './firebase-config.js',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/icon-maskable-512.png',
-  './icons/apple-touch-icon.png'
+  './icon-192.png',
+  './icon-512.png',
+  './icon-maskable-512.png',
+  './apple-touch-icon.png'
 ];
 
 // Third-party scripts (Firebase SDK, PDF library) are cached too so the app opens offline.
