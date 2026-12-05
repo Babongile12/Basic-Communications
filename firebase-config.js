@@ -1,5 +1,5 @@
 
-const firebaseConfig = {
+ window.FIREBASE_CONFIG  = {
   apiKey: "AIzaSyA3MPukPDmQADJSYF6gGQ4yokw0ssh1Iz4",
   authDomain: "basic-comms-client-management.firebaseapp.com",
   projectId: "basic-comms-client-management",
