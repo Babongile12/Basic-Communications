@@ -3,10 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-    <title>Basic Communications - Client Manager</title>
+    <title>AdvanceNet</title>
 
-    <!-- Google Drive API -->
-    <script src="https://apis.google.com/js/api.js"></script>
+    <meta name="theme-color" content="#081226">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="AdvanceNet">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 
     <style>
         /* ========== CSS RESET & ROOT VARIABLES ========== */
@@ -1071,6 +1076,88 @@
                 filter: none !important;
             }
         }
+
+        /* ========== AUTH (email + password) ========== */
+        .login-box .auth-field {
+            margin-bottom: 14px;
+            text-align: left;
+        }
+
+        .login-box input.auth-input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: inherit;
+            letter-spacing: normal;
+            text-align: left;
+            background: var(--bg);
+            color: var(--text);
+            transition: var(--transition);
+        }
+
+        .login-box .auth-note {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-top: 12px;
+            line-height: 1.5;
+            text-align: left;
+        }
+
+        .login-box .auth-link {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 13px;
+            cursor: pointer;
+            text-decoration: underline;
+            margin-top: 14px;
+            padding: 4px;
+        }
+
+        .login-box .login-error {
+            text-align: left;
+            line-height: 1.4;
+        }
+
+        .login-box button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        /* ========== AdvanceNet navy theme ========== */
+        :root, .dark-mode { --primary:#3b82f6; --primary-dark:#2563eb; --secondary:#22c55e; --danger:#f0524f; --warning:#fbbf24; --bg:#081226; --card-bg:#0d1b36; --text:#e8eef9; --text-light:#8da2c4; --border:#1b2f55; --shadow:0 8px 28px rgba(0,0,0,.35); --radius:14px; --accent:#38bdf8; }
+        body { background: radial-gradient(1000px 560px at 85% -10%, #1a408544, transparent 60%), radial-gradient(800px 500px at -10% 110%, #0b3a6b44, transparent 60%), #060d1d; display:block; padding:0; }
+        .container { background:transparent; box-shadow:none; max-width:1100px; margin:0 auto; padding:14px 14px 100px; min-height:100vh; }
+        .topbar { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:6px 2px 14px; }
+        .brandmark { display:flex; align-items:center; gap:10px; }
+        .brandmark b { font-size:20px; letter-spacing:.3px; color:#fff; }
+        .brandmark small { display:block; color:var(--text-light); font-size:11px; margin-top:1px; }
+        .logo { width:40px; height:40px; border-radius:11px; flex:none; box-shadow:0 4px 14px #0009; }
+        .logo.big { width:76px; height:76px; border-radius:21px; margin-bottom:14px; }
+        .nav { position:fixed; left:0; right:0; bottom:0; z-index:50; display:flex; background:#0a1730ee; backdrop-filter:blur(14px); border-top:1px solid var(--border); padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px)); }
+        .nav button { flex:1; background:none; border:0; color:var(--text-light); display:flex; flex-direction:column; align-items:center; gap:3px; font-size:11px; font-weight:600; padding:7px 0; border-radius:12px; cursor:pointer; }
+        .nav svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+        .nav button.active { color:#fff; background:linear-gradient(180deg,#2563eb33,#2563eb0f); }
+        .nav button.active svg { stroke:var(--accent); }
+        .page { display:none; } .page.active { display:block; }
+        .card { background:var(--card-bg); border:1px solid var(--border); border-radius:var(--radius); padding:16px; margin-bottom:14px; box-shadow:var(--shadow); }
+        .card h3 { font-size:15px; margin-bottom:4px; } .card p { color:var(--text-light); font-size:13px; line-height:1.5; margin-bottom:12px; }
+        .card input[type=password] { width:100%; padding:10px 12px; margin-bottom:8px; border:2px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text); font-size:15px; }
+        .hero { background:linear-gradient(135deg,#17428c,#0b1f45 62%,#081226); border:1px solid #2450a0; border-radius:18px; padding:20px; margin-bottom:14px; }
+        .hero h2 { font-size:22px; color:#fff; } .hero p { color:#a9c2ea; font-size:13px; margin-top:4px; }
+        .row { display:flex; gap:8px; flex-wrap:wrap; }
+        .stat-card { background:var(--card-bg); border:1px solid var(--border); } .stat-card .number { color:var(--accent); }
+        .recent-item { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 2px; border-bottom:1px solid var(--border); cursor:pointer; }
+        .recent-item:last-child { border-bottom:0; } .recent-item small { color:var(--text-light); }
+        .reckey { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:17px; letter-spacing:1px; text-align:center; background:var(--bg); border:1px dashed var(--accent); border-radius:10px; padding:14px; color:#fff; user-select:all; word-break:break-all; }
+        .login-info { color:#7dd3fc; font-size:12.5px; line-height:1.5; margin:10px 0; text-align:left; display:none; }
+        .login-box { max-width:380px; }
+        @media (min-width:900px) { .nav { top:0; bottom:auto; right:auto; width:92px; flex-direction:column; justify-content:flex-start; gap:6px; border-top:0; border-right:1px solid var(--border); padding:96px 8px 8px; } .container { padding-left:116px; } }
+        #clientListContainer { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+        #clientListContainer table { min-width:560px; }
+        #clientListContainer th, #clientListContainer td { white-space:nowrap; }
     </style>
 </head>
 <body>
@@ -1078,85 +1165,91 @@
     <div class="container" id="app">
 
         <!-- ==================== LOGIN SCREEN ==================== -->
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+            <linearGradient id="lgBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17428c"/><stop offset="1" stop-color="#050d22"/></linearGradient>
+            <linearGradient id="lgArc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bae6fd"/><stop offset="1" stop-color="#3b82f6"/></linearGradient>
+            <radialGradient id="lgGlow" cx=".5" cy=".62" r=".5"><stop offset="0" stop-color="#38bdf8" stop-opacity=".35"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
+            <symbol id="logo" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="url(#lgBg)"/><rect width="100" height="100" rx="22" fill="url(#lgGlow)"/>
+                <g fill="none" stroke="url(#lgArc)" stroke-width="7" stroke-linecap="round"><path d="M40.1 58.1A14 14 0 0 1 59.9 58.1"/><path d="M30.2 48.2A28 28 0 0 1 69.8 48.2"/><path d="M20.3 38.3A42 42 0 0 1 79.7 38.3"/></g>
+                <circle cx="50" cy="68" r="6.5" fill="#e0f2fe"/></symbol></defs></svg>
         <div id="loginScreen">
             <div style="margin-bottom: 20px;">
-                <h1>🔐 Basic Communications</h1>
-                <p class="subtitle">Client Management System</p>
+                <svg class="logo big"><use href="#logo"/></svg>
+                <h1>AdvanceNet</h1>
+                <p class="subtitle" id="authSubtitle">Sign in to your workspace</p>
             </div>
             <div class="login-box">
-                <form id="loginForm" onsubmit="handleLogin(event)">
-                    <label for="pinInput">Enter PIN</label>
-                    <input type="password" id="pinInput" maxlength="6" placeholder="••••••" autofocus>
-                    <div class="pin-toggle">
-                        <input type="checkbox" id="showPin" onchange="togglePinVisibility()">
-                        <label for="showPin">Show PIN</label>
-                    </div>
-                    <div class="login-error" id="loginError">❌ Incorrect PIN. Please try again.</div>
-                    <button type="submit" class="btn btn-primary btn-block" style="margin-top:12px;">Unlock</button>
+                <div class="login-error" id="configError"></div>
+
+                <form id="loginForm" onsubmit="handleLogin(event)" style="display:none;">
+                    <div class="auth-field"><label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" class="auth-input" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
+                    <div class="auth-field"><label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" class="auth-input" autocomplete="current-password" required></div>
+                    <div class="pin-toggle"><input type="checkbox" id="showLoginPw" onchange="togglePasswordFields(['loginPassword'], this.checked)"><label for="showLoginPw">Show password</label></div>
+                    <div class="login-error" id="loginError"></div>
+                    <div class="login-info" id="loginInfo"></div>
+                    <button type="submit" class="btn btn-primary btn-block" id="loginBtn" style="margin-top:12px;">Unlock</button>
+                    <button type="button" class="auth-link" onclick="forgotPassword()">Forgot password?</button>
+                    <button type="button" class="auth-link" onclick="showAuth('setup')">Create account</button>
                 </form>
-                <div style="margin-top:12px;font-size:12px;color:var(--text-light);">
-                    Default PIN: <strong>1234</strong>
-                </div>
-                <div style="margin-top:8px;font-size:11px;color:var(--text-light);border-top:1px solid var(--border);padding-top:8px;">
-                    <span id="driveLoginStatus">🔴 Not connected to Google Drive</span>
-                    <br>
-                    <button onclick="authenticateDrive()" class="btn btn-secondary btn-sm" style="margin-top:4px;">🔑 Connect Google Drive</button>
-                    <button onclick="syncWithDrive()" class="btn btn-secondary btn-sm" style="margin-top:4px;">🔄 Sync Now</button>
-                </div>
+
+                <form id="setupForm" onsubmit="handleSetup(event)" style="display:none;">
+                    <div class="auth-field"><label for="setupEmail">Email</label>
+                        <input type="email" id="setupEmail" class="auth-input" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
+                    <div class="auth-field"><label for="setupPassword">Password (8+ characters)</label>
+                        <input type="password" id="setupPassword" class="auth-input" autocomplete="new-password" minlength="8" required></div>
+                    <div class="auth-field"><label for="setupConfirm">Confirm password</label>
+                        <input type="password" id="setupConfirm" class="auth-input" autocomplete="new-password" minlength="8" required></div>
+                    <div class="pin-toggle"><input type="checkbox" id="showSetupPw" onchange="togglePasswordFields(['setupPassword','setupConfirm'], this.checked)"><label for="showSetupPw">Show password</label></div>
+                    <div class="login-error" id="setupError"></div>
+                    <button type="submit" class="btn btn-primary btn-block" id="setupBtn" style="margin-top:12px;">Create account</button>
+                    <p class="auth-note">Your data is encrypted on this device before it reaches the cloud. You will get a recovery key next. It is the only way back in if you forget your password.</p>
+                    <button type="button" class="auth-link" onclick="showAuth('login')">Back to sign in</button>
+                </form>
+
+                <form id="recoveryForm" onsubmit="handleRecovery(event)" style="display:none;">
+                    <p class="auth-note" style="margin-top:0">Your password was reset, so your data needs your recovery key to be unlocked again. It looks like XXXX-XXXX-XXXX-XXXX-XXXX.</p>
+                    <div class="auth-field"><label for="recoveryKeyInput">Recovery key</label>
+                        <input type="text" id="recoveryKeyInput" class="auth-input" autocapitalize="characters" spellcheck="false" autocomplete="off" required></div>
+                    <div class="login-error" id="recoveryError"></div>
+                    <button type="submit" class="btn btn-primary btn-block" id="recoveryBtn">Unlock with recovery key</button>
+                    <button type="button" class="auth-link" onclick="cancelRecovery()">Cancel</button>
+                </form>
             </div>
         </div>
 
-        <!-- ==================== MAIN APP ==================== -->
+        
+<!-- ==================== MAIN APP ==================== -->
+<!-- RECOVERY KEY MODAL -->
+            <div class="modal-overlay" id="recKeyModal">
+                <div class="modal" style="max-width:380px;">
+                    <div class="modal-header"><h3>Save your recovery key</h3></div>
+                    <p style="font-size:13px;color:var(--text-light);line-height:1.5;margin-bottom:12px;">Your data is encrypted so only you can read it. If you forget your password, this key is the only way to get it back. It is shown once. Write it down or save it in a password manager.</p>
+                    <div class="reckey" id="recKeyText"></div>
+                    <div class="row" style="margin:12px 0;"><button type="button" class="btn btn-secondary" onclick="copyRecKey()">📋 Copy</button></div>
+                    <label class="pin-toggle" style="justify-content:flex-start;"><input type="checkbox" id="recKeySaved" onchange="document.getElementById('recKeyGo').disabled=!this.checked"><span>I have saved it somewhere safe</span></label>
+                    <button type="button" class="btn btn-primary btn-block" id="recKeyGo" disabled style="margin-top:8px;">Continue</button>
+                </div>
+            </div>
+
         <div id="mainApp" class="hidden">
-
-            <!-- HEADER -->
-            <div class="header">
-                <div class="brand">
-                    <h2>🔷 Basic Communications</h2>
-                    <small>v2.0</small>
-                </div>
-                <div class="header-actions">
-                    <span class="drive-status no-print" id="driveStatus">🔴 Not connected</span>
-                    <span class="backup-indicator no-print" id="backupIndicator">
-                        <span class="dot green" id="backupDot"></span>
-                        <span id="backupText">Synced</span>
-                    </span>
-                    <button class="btn btn-secondary btn-sm no-print" onclick="toggleDarkMode()">🌙</button>
-                    <button class="btn btn-secondary btn-sm no-print" onclick="exportData()">💾</button>
-                    <button class="btn btn-secondary btn-sm no-print" onclick="document.getElementById('importFileInput').click()">📂</button>
-                    <input type="file" id="importFileInput" accept=".json" style="display:none" onchange="importData(event)">
-                    <button class="btn btn-secondary btn-sm no-print" onclick="syncWithDrive()">🔄</button>
-
-                    <!-- Settings Dropdown -->
-                    <div class="settings-dropdown no-print">
-                        <button class="btn btn-secondary btn-sm" onclick="toggleSettingsDropdown()">⚙️</button>
-                        <div class="dropdown-content" id="settingsDropdown">
-                            <button onclick="authenticateDrive(); closeSettingsDropdown();">🔑 Connect Drive</button>
-                            <button onclick="syncWithDrive(); closeSettingsDropdown();">🔄 Sync Now</button>
-                            <button onclick="exportData(); closeSettingsDropdown();">💾 Backup Now</button>
-                            <button onclick="document.getElementById('importFileInput').click(); closeSettingsDropdown();">📂 Import Data</button>
-                            <div class="divider"></div>
-                            <button onclick="if(confirm('Clear ALL data? This cannot be undone!')){clearAllData();} closeSettingsDropdown();" style="color:var(--danger);">🗑️ Clear All Data</button>
-                            <div class="divider"></div>
-                            <button onclick="logout(); closeSettingsDropdown();">🚪 Logout</button>
-                        </div>
-                    </div>
-                </div>
+            <div class="topbar no-print">
+                <div class="brandmark"><svg class="logo"><use href="#logo"/></svg><div><b>AdvanceNet</b><small>Client manager</small></div></div>
+                <span class="backup-indicator no-print" id="backupIndicator"><span class="dot green" id="backupDot"></span><span id="backupText">☁️ Synced</span></span>
             </div>
 
-            <!-- SEARCH BAR -->
-            <div class="search-bar no-print">
-                <input type="text" id="searchInput" placeholder="🔍 Search clients by name, phone, or address..." oninput="renderClientList()">
-                <button class="btn btn-primary" onclick="openAddClientModal()">➕ New</button>
-                <button class="btn btn-secondary" onclick="document.getElementById('searchInput').value='';renderClientList();">✖</button>
-            </div>
+            <nav class="nav no-print" id="nav">
+                <button data-page="dashboard" onclick="showPage('dashboard')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Home</button>
+                <button data-page="clients" onclick="showPage('clients')"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.4c1.8.9 3 2.8 3 5.6"/></svg>Clients</button>
+                <button data-page="backup" onclick="showPage('backup')"><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 1 1 1-8.9A6 6 0 0 1 19.5 11a3.5 3.5 0 0 1-1.5 7z"/><path d="M12 12v5m0 0-2-2m2 2 2-2"/></svg>Backup</button>
+                <button data-page="settings" onclick="showPage('settings')"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Settings</button>
+            </nav>
 
-            <!-- CLIENT TABLE -->
-            <div id="clientListContainer">
-                <!-- Rendered by JavaScript -->
-            </div>
-
-            <!-- STATS -->
+            <section class="page active" id="page-dashboard">
+                <div class="hero"><h2>Welcome back</h2><p id="heroSub">Your clients and devices, encrypted and synced.</p>
+                    <div class="row" style="margin-top:14px;"><button class="btn btn-primary" onclick="showPage('clients');openAddClientModal()">➕ New client</button><button class="btn btn-secondary" onclick="showPage('clients')">View clients</button></div></div>
+<!-- STATS -->
             <div class="stats no-print" id="statsContainer">
                 <div class="stat-card">
                     <div class="number" id="totalClients">0</div>
@@ -1179,6 +1272,44 @@
                     <div class="label">Laptops</div>
                 </div>
             </div>
+                <div class="card"><h3>Recently updated</h3><div id="recentList"></div></div>
+            </section>
+
+            <section class="page" id="page-clients">
+<!-- SEARCH BAR -->
+            <div class="search-bar no-print">
+                <input type="text" id="searchInput" placeholder="🔍 Search clients by name, phone, or address..." oninput="renderClientList()">
+                <button class="btn btn-primary" onclick="openAddClientModal()">➕ New</button>
+                <button class="btn btn-secondary" onclick="document.getElementById('searchInput').value='';renderClientList();">✖</button>
+            </div>
+<!-- CLIENT TABLE -->
+            <div id="clientListContainer">
+                <!-- Rendered by JavaScript -->
+            </div>
+            </section>
+
+            <section class="page" id="page-backup">
+                <div class="card"><h3>☁️ Cloud backup</h3><p>Every change is encrypted on this device and saved to your Firebase automatically. Sign in on another phone and your clients appear there too.</p></div>
+                <div class="card"><h3>Export a copy</h3><p>Downloads a JSON file with all clients. This file is <b>not</b> encrypted, so every password in it is readable. Store it somewhere private.</p>
+                    <button class="btn btn-primary" onclick="exportData()">💾 Download backup</button></div>
+                <div class="card"><h3>Restore from a file</h3><p>Replaces everything with the contents of a backup file, including AdvanceNet and older Basic Communications backups.</p>
+                    <button class="btn btn-secondary" onclick="document.getElementById('importFileInput').click()">📂 Import backup</button>
+                    <input type="file" id="importFileInput" accept=".json" style="display:none" onchange="importData(event)"></div>
+            </section>
+
+            <section class="page" id="page-settings">
+                <div class="card"><h3>Account</h3><p id="acctEmail"></p>
+                    <div class="row"><button class="btn btn-secondary" onclick="lockApp()">🔒 Lock now</button><button class="btn btn-secondary" onclick="signOutAll()">🚪 Sign out</button><button class="btn btn-secondary" id="installBtn" style="display:none;" onclick="installApp()">📲 Install app</button></div></div>
+                <div class="card"><h3>Change password</h3><p>Your data stays readable. It is re-protected with the new password.</p>
+                    <form onsubmit="handleChangePw(event)"><input type="password" id="cpCur" placeholder="Current password" autocomplete="current-password" required>
+                        <input type="password" id="cpNew" placeholder="New password (8+ characters)" autocomplete="new-password" required>
+                        <input type="password" id="cpConf" placeholder="Confirm new password" autocomplete="new-password" required>
+                        <div class="login-error" id="cpMsg"></div><button type="submit" class="btn btn-primary">Update password</button></form></div>
+                <div class="card"><h3>Recovery key</h3><p>Lost your recovery key or want a fresh one? Making a new key replaces the old one.</p>
+                    <button class="btn btn-secondary" onclick="regenRecovery()">🗝️ Create new recovery key</button></div>
+                <div class="card" style="border-color:#7f2a2a;"><h3 style="color:var(--danger)">Danger zone</h3><p>Deletes every client from this device and from the cloud.</p>
+                    <button class="btn btn-danger" onclick="clearAllData()">🗑️ Clear all data</button></div>
+            </section>
 
             <!-- ==================== MODALS ==================== -->
             <!-- ADD/EDIT CLIENT MODAL -->
@@ -1363,397 +1494,303 @@
                 </div>
             </div>
 
+
         </div>
     </div>
 
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="firebase-config.js"></script>
     <script>
     // ============================================================
-    // ==================== GOOGLE DRIVE CONFIG ====================
+    // ==================== CLOUD, ENCRYPTION & AUTH ==============
     // ============================================================
+    // Sign-in uses Firebase Auth. Client data is encrypted in the browser with a
+    // random data key (AES-256-GCM) BEFORE it is sent to Firestore, so Firebase
+    // only ever stores ciphertext. The data key is stored wrapped twice: once by
+    // your password and once by your recovery key (used after a password reset).
 
-    // 🔥 PASTE YOUR CLIENT ID HERE 🔥
-        const CLIENT_ID = '56714561545 - 2ba6noi5a1v3dlljro0tn31m66a4qodd.apps.googleusercontent.com';
-        const API_KEY = 'AIzaSyAc2XuiVwpDl_VOypCiWDuCBB9kFKvPVEE';
-    const DISCOVERY_DOC = 'https://www.googleapis.com/discovery/v1/apis/drive/v3/rest';
-    const SCOPES = 'https://www.googleapis.com/auth/drive.file';
-    const FILE_NAME = 'BasicCommsData.json';
-    const FILE_MIME_TYPE = 'application/json';
+    const CFG = window.FIREBASE_CONFIG || {};
+    const CONFIGURED = !!(CFG.apiKey && !/PASTE/i.test(CFG.apiKey) && typeof firebase !== 'undefined');
+    const ITER = 310000, MIN_PW = 8, AUTO_LOCK_MS = 5 * 60 * 1000, REC_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    const te = new TextEncoder(), td = new TextDecoder();
+    const el = id => document.getElementById(id);
 
-    let tokenClient = null;
-    let isDriveConnected = false;
-    let driveFileId = null;
-    let gapiInited = false;
-    let gisInited = false;
+    let auth = null, db = null, uid = null, dek = null, dekRaw = null, keysDoc = null, dataCache = null;
+    let unsubClients = null, lastJson = {}, syncChain = Promise.resolve(), hiddenAt = null, pending = null;
+    let authReadyResolve; const authReady = new Promise(r => { authReadyResolve = r; });
 
-    // ============================================================
-    // ==================== DATA LAYER ============================
-    // ============================================================
+    const norm = s => String(s || '').trim().toLowerCase();
+    const normRec = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    const b64 = buf => { let s = ''; new Uint8Array(buf).forEach(b => { s += String.fromCharCode(b); }); return btoa(s); };
+    const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+    const rnd = n => crypto.getRandomValues(new Uint8Array(n));
 
-    const STORAGE_KEY = 'basicCommsData';
-    const DEFAULT_PIN = '1234';
+    async function kdf(secret, salt) {
+        const m = await crypto.subtle.importKey('raw', te.encode(secret), 'PBKDF2', false, ['deriveKey']);
+        return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: salt, iterations: ITER, hash: 'SHA-256' }, m, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+    }
+    async function seal(key, bytes) { const iv = rnd(12); return { iv: b64(iv), ct: b64(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, bytes)) }; }
+    async function unseal(key, o) { return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(o.iv) }, key, unb64(o.ct))); }
+    async function wrapPw(raw, email, pw) { const salt = rnd(16); return { saltPw: b64(salt), pw: await seal(await kdf(norm(email) + '\n' + pw, salt), raw) }; }
+    async function wrapRec(raw, rec) { const salt = rnd(16); return { saltRec: b64(salt), rec: await seal(await kdf(normRec(rec), salt), raw) }; }
+    function newRecoveryKey() { const b = rnd(20); let s = ''; for (let i = 0; i < 20; i++) s += REC_ALPHABET[b[i] & 31]; return s.match(/.{4}/g).join('-'); }
+    async function setDek(raw) { dekRaw = raw; dek = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt', 'decrypt']); }
 
-    function getDefaultData() {
-        return {
-            clients: [],
-            nextId: 1
-        };
+    const keyRef = () => db.collection('users').doc(uid).collection('meta').doc('keys');
+    const clientsRef = () => db.collection('users').doc(uid).collection('clients');
+
+    function getDefaultData() { return { clients: [], nextId: 1 }; }
+    function loadData() { return dataCache || getDefaultData(); }
+
+    async function initKeys(email, pw) {
+        const raw = rnd(32), rec = newRecoveryKey();
+        keysDoc = Object.assign({ v: 1 }, await wrapPw(raw, email, pw), await wrapRec(raw, rec));
+        await keyRef().set(keysDoc);
+        await setDek(raw);
+        return rec;
     }
 
-    function loadDataFromLocal() {
+    // Signs in (if needed) and unlocks the data key. Throws {need:'recovery'} after a password reset.
+    async function login(email, pw) {
+        const e = norm(email);
+        let verified = false;
+        if (!(auth.currentUser && norm(auth.currentUser.email) === e)) { await auth.signInWithEmailAndPassword(e, pw); verified = true; }
+        uid = auth.currentUser.uid;
+        const snap = await keyRef().get();
+        if (!snap.exists) return { recoveryKey: await initKeys(e, pw) };
+        keysDoc = snap.data();
         try {
-            const raw = localStorage.getItem(STORAGE_KEY);
-            if (raw) {
-                const data = JSON.parse(raw);
-                if (!data.clients) data.clients = [];
-                if (!data.nextId) data.nextId = 1;
-                return data;
-            }
-        } catch (e) {
-            console.error('Error loading local data:', e);
+            await setDek(await unseal(await kdf(e + '\n' + pw, unb64(keysDoc.saltPw)), keysDoc.pw));
+        } catch (err) {
+            if (!verified) await auth.signInWithEmailAndPassword(e, pw); // throws if the password is simply wrong
+            pending = { email: e, pw: pw };
+            throw { need: 'recovery' };
         }
-        return getDefaultData();
+        return {};
     }
 
-    let dataCache = null;
+    function listenClients() {
+        return new Promise((resolve, reject) => {
+            let first = true;
+            unsubClients = clientsRef().onSnapshot(async snap => {
+                const key = dek;
+                if (!key || (!first && snap.metadata.hasPendingWrites)) return;
+                const list = [], lj = {};
+                for (const d of snap.docs) {
+                    try { const c = JSON.parse(td.decode(await unseal(key, d.data()))); list.push(c); lj[c.id] = JSON.stringify(c); }
+                    catch (e) { console.error('Could not decrypt', d.id); }
+                }
+                if (dek !== key) return;
+                list.sort((a, b) => a.id - b.id);
+                lastJson = lj;
+                dataCache = { clients: list, nextId: Math.max(1, (dataCache && dataCache.nextId) || 1, ...list.map(c => c.id + 1)) };
+                renderAll();
+                if (first) { first = false; resolve(); }
+            }, err => { if (first) { first = false; reject(err); } else console.error(err); });
+        });
+    }
 
-    function loadData() {
-        if (dataCache) return dataCache;
-        dataCache = loadDataFromLocal();
-        return dataCache;
+    // Encrypt and upload only the clients that changed (and delete removed ones)
+    function persist() {
+        const key = dek, data = dataCache;
+        if (!key || !data) return Promise.reject(new Error('App is locked'));
+        const run = async () => {
+            const seen = new Set(), ops = [], col = clientsRef();
+            for (const c of data.clients) {
+                const s = JSON.stringify(c); seen.add(String(c.id));
+                if (lastJson[c.id] !== s) { lastJson[c.id] = s; const sealed = await seal(key, te.encode(s)); ops.push(col.doc(String(c.id)).set(Object.assign({ t: Date.now() }, sealed))); }
+            }
+            Object.keys(lastJson).forEach(id => { if (!seen.has(id)) { delete lastJson[id]; ops.push(col.doc(id).delete()); } });
+            ops.forEach(p => p.catch(e => { console.error(e); setSync('error'); }));
+        };
+        const p = syncChain.then(run); syncChain = p.catch(() => {}); return p;
+    }
+
+    function setSync(state) {
+        const dot = el('backupDot'), text = el('backupText');
+        if (!dot) return;
+        dot.className = 'dot ' + (state === 'error' ? 'red' : 'green');
+        text.textContent = state === 'error' ? 'Save failed!' : (state === 'saved' ? 'Saved' : '☁️ Synced');
+        if (state === 'saved') setTimeout(() => { if (text.textContent === 'Saved') text.textContent = '☁️ Synced'; }, 2000);
     }
 
     async function saveData(data) {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
         dataCache = data;
-
-        // Update stats and UI
-        updateStatsAndUI();
-        renderClientList();
-
-        // Sync to Drive if connected
-        if (isDriveConnected) {
-            await syncToDrive(data);
-        }
-
-        // Update backup indicator
-        const dot = document.getElementById('backupDot');
-        const text = document.getElementById('backupText');
-        if (isDriveConnected) {
-            dot.className = 'dot green';
-            text.textContent = 'Synced ' + new Date().toLocaleTimeString();
-        } else {
-            dot.className = 'dot yellow';
-            text.textContent = 'Local only';
-        }
-        setTimeout(() => {
-            text.textContent = isDriveConnected ? 'Synced' : 'Local only';
-        }, 2000);
+        renderAll();
+        try { await persist(); setSync('saved'); }
+        catch (e) { setSync('error'); alert('❌ Could not save: ' + e.message); }
     }
 
-    // ============================================================
-    // ==================== GOOGLE DRIVE API ======================
-    // ============================================================
+    function renderAll() { renderClientList(); updateStatsAndUI(); renderRecent(); populateExistingClientDropdown(); }
 
-    function gapiLoaded() {
-        gapi.load('client', initializeGapiClient);
+    function renderRecent() {
+        const box = el('recentList'); if (!box) return;
+        const clients = loadData().clients.slice().sort((a, b) => String(b.lastEdited || '').localeCompare(String(a.lastEdited || '')) || b.id - a.id).slice(0, 5);
+        const devs = loadData().clients.reduce((n, c) => n + (c.devices || []).length, 0);
+        const n = loadData().clients.length; el('heroSub').textContent = n + (n === 1 ? ' client · ' : ' clients · ') + devs + (devs === 1 ? ' device' : ' devices') + ', encrypted and synced.';
+        box.innerHTML = clients.length ? clients.map(c => '<div class="recent-item" onclick="viewClient(' + c.id + ')"><div><b>' + escapeHtml(c.name || 'Unnamed') + '</b><br><small>' + escapeHtml(c.phone || 'No phone') + '</small></div><small>' + (c.devices || []).length + ' devices</small></div>').join('') : '<p style="margin:0">No clients yet. Add your first one from the Clients page.</p>';
     }
 
-    async function initializeGapiClient() {
-        try {
-            await gapi.client.init({
-                apiKey: API_KEY,
-                discoveryDocs: [DISCOVERY_DOC],
-            });
-            gapiInited = true;
-            console.log('✅ GAPI initialized');
-            updateDriveStatus();
-        } catch (error) {
-            console.error('Error initializing GAPI:', error);
-        }
+    // ---------------- screens & navigation ----------------
+    function showPage(name) {
+        document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + name));
+        document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('active', b.dataset.page === name));
+        window.scrollTo(0, 0);
+    }
+    function closeSettingsDropdown() {}
+    function togglePasswordFields(ids, show) { ids.forEach(id => { el(id).type = show ? 'text' : 'password'; }); }
+    function fe(id, msg) { const x = el(id); x.textContent = msg; x.style.display = 'block'; }
+
+    function showAuth(mode) {
+        ['login', 'setup', 'recovery'].forEach(m => { el(m + 'Form').style.display = (m === mode && CONFIGURED) ? 'block' : 'none'; });
+        el('authSubtitle').textContent = { login: 'Sign in to your workspace', setup: 'Create your account', recovery: 'Recover your data' }[mode];
+        ['loginError', 'setupError', 'recoveryError', 'loginInfo'].forEach(id => { el(id).style.display = 'none'; });
+        ['loginPassword', 'setupPassword', 'setupConfirm', 'recoveryKeyInput'].forEach(id => { el(id).value = ''; });
+        togglePasswordFields(['loginPassword', 'setupPassword', 'setupConfirm'], false);
+        el('loginScreen').style.display = 'flex';
+        el('mainApp').classList.add('hidden');
+        if (auth && auth.currentUser && mode === 'login') el('loginEmail').value = auth.currentUser.email;
     }
 
-    function gisLoaded() {
-        try {
-            tokenClient = google.accounts.oauth2.initTokenClient({
-                client_id: CLIENT_ID,
-                scope: SCOPES,
-                callback: '', // defined later
-            });
-            gisInited = true;
-            console.log('✅ GIS initialized');
-            updateDriveStatus();
-        } catch (error) {
-            console.error('Error initializing GIS:', error);
-        }
+    function enterApp() {
+        el('loginScreen').style.display = 'none';
+        el('mainApp').classList.remove('hidden');
+        el('acctEmail').textContent = 'Signed in as ' + (auth.currentUser ? auth.currentUser.email : '');
+        showPage('dashboard'); renderAll(); setSync('idle');
     }
 
-    function updateDriveStatus() {
-        const statusEl = document.getElementById('driveStatus');
-        const loginStatus = document.getElementById('driveLoginStatus');
-        if (isDriveConnected) {
-            statusEl.textContent = '🟢 Drive connected';
-            statusEl.style.color = 'var(--secondary)';
-            if (loginStatus) loginStatus.innerHTML = '🟢 Connected to Google Drive';
-        } else {
-            statusEl.textContent = '🔴 Not connected';
-            statusEl.style.color = 'var(--danger)';
-            if (loginStatus) loginStatus.innerHTML = '🔴 Not connected to Google Drive';
-        }
+    function authMsg(e) {
+        const c = (e && e.code) || '';
+        if (/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c)) return '❌ Incorrect email or password.';
+        if (c === 'auth/email-already-in-use') return '❌ An account with this email already exists. Try signing in.';
+        if (c === 'auth/weak-password') return '❌ Choose a stronger password.';
+        if (c === 'auth/network-request-failed' || /offline/i.test((e && e.message) || '')) return '❌ No connection. Check your internet and try again.';
+        if (c === 'auth/too-many-requests') return '❌ Too many attempts. Wait a few minutes or reset your password.';
+        return '❌ ' + ((e && e.message) || 'Something went wrong.');
     }
 
-    function authenticateDrive() {
-        if (!gapiInited || !gisInited) {
-            alert('Please wait for Google APIs to load...');
-            return;
-        }
-
-        tokenClient.callback = async (resp) => {
-            if (resp.error !== undefined) {
-                throw (resp);
-            }
-            isDriveConnected = true;
-            updateDriveStatus();
-            await findOrCreateFile();
-            await loadFromDrive();
-        };
-
-        if (gapi.client.getToken() === null) {
-            tokenClient.requestAccessToken({ prompt: 'consent' });
-        } else {
-            tokenClient.requestAccessToken({ prompt: '' });
-        }
+    async function withBusy(btn, label, fn) {
+        const old = btn.textContent; btn.disabled = true; btn.textContent = label;
+        try { await fn(); } finally { btn.disabled = false; btn.textContent = old; }
     }
 
-    async function findOrCreateFile() {
-        try {
-            // Search for existing file
-            const response = await gapi.client.drive.files.list({
-                q: `name='${FILE_NAME}' and trashed=false`,
-                spaces: 'appDataFolder',
-                fields: 'files(id, name)',
-            });
-
-            const files = response.result.files;
-            if (files && files.length > 0) {
-                driveFileId = files[0].id;
-                console.log('📁 Found existing file:', driveFileId);
-                return driveFileId;
-            }
-
-            // Create new file in appDataFolder
-            const fileMetadata = {
-                name: FILE_NAME,
-                parents: ['appDataFolder'],
-            };
-            const media = {
-                mimeType: FILE_MIME_TYPE,
-                body: JSON.stringify(getDefaultData(), null, 2),
-            };
-
-            const createResponse = await gapi.client.drive.files.create({
-                resource: fileMetadata,
-                media: media,
-                fields: 'id',
-            });
-
-            driveFileId = createResponse.result.id;
-            console.log('📁 Created new file:', driveFileId);
-            return driveFileId;
-        } catch (error) {
-            console.error('Error finding/creating file:', error);
-            throw error;
-        }
+    async function afterLogin(r) {
+        if (r.recoveryKey) await showRecoveryKey(r.recoveryKey);
+        await listenClients();
+        enterApp();
     }
 
-    async function syncToDrive(data) {
-        if (!isDriveConnected || !driveFileId) {
-            console.log('⚠️ Not connected to Drive, skipping sync');
-            return;
-        }
-
-        try {
-            const jsonData = JSON.stringify(data, null, 2);
-            const blob = new Blob([jsonData], { type: FILE_MIME_TYPE });
-
-            await gapi.client.drive.files.update({
-                fileId: driveFileId,
-                media: {
-                    mimeType: FILE_MIME_TYPE,
-                    body: blob,
-                },
-            });
-
-            console.log('✅ Synced to Drive at', new Date().toLocaleTimeString());
-
-            // Update indicator
-            const dot = document.getElementById('backupDot');
-            const text = document.getElementById('backupText');
-            dot.className = 'dot green';
-            text.textContent = 'Drive synced ' + new Date().toLocaleTimeString();
-            setTimeout(() => {
-                text.textContent = 'Synced';
-            }, 3000);
-        } catch (error) {
-            console.error('❌ Error syncing to Drive:', error);
-            const dot = document.getElementById('backupDot');
-            const text = document.getElementById('backupText');
-            dot.className = 'dot red';
-            text.textContent = 'Sync failed';
-            setTimeout(() => {
-                text.textContent = 'Synced';
-                dot.className = 'dot green';
-            }, 3000);
-            throw error;
-        }
-    }
-
-    async function loadFromDrive() {
-        if (!isDriveConnected || !driveFileId) {
-            console.log('⚠️ Not connected to Drive, skipping load');
-            return;
-        }
-
-        try {
-            const response = await gapi.client.drive.files.get({
-                fileId: driveFileId,
-                alt: 'media',
-            });
-
-            const data = response.result;
-            if (data && data.clients) {
-                // Merge: Use Drive data if it has more clients or is newer
-                const localData = loadDataFromLocal();
-                const driveClientCount = data.clients ? data.clients.length : 0;
-                const localClientCount = localData.clients ? localData.clients.length : 0;
-
-                if (driveClientCount > localClientCount) {
-                    // Drive has more data, use it
-                    dataCache = data;
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-                    console.log('📥 Loaded from Drive (more data)');
-                } else if (driveClientCount === 0 && localClientCount > 0) {
-                    // Local has data, Drive is empty - push local to Drive
-                    await syncToDrive(localData);
-                    console.log('📤 Pushed local data to Drive');
-                } else if (driveClientCount > 0 && localClientCount > 0 && driveClientCount < localClientCount) {
-                    // Local has more data, push to Drive
-                    await syncToDrive(localData);
-                    console.log('📤 Pushed local data to Drive (more data)');
-                } else {
-                    // Use local data
-                    dataCache = localData;
-                    console.log('📁 Using local data');
-                }
-
-                // Update UI
-                renderClientList();
-                updateStatsAndUI();
-                populateExistingClientDropdown();
-            }
-        } catch (error) {
-            console.error('❌ Error loading from Drive:', error);
-            // Fallback to local
-            dataCache = loadDataFromLocal();
-            renderClientList();
-            updateStatsAndUI();
-        }
-    }
-
-    async function syncWithDrive() {
-        if (!isDriveConnected) {
-            await authenticateDrive();
-            return;
-        }
-
-        const data = loadData();
-        await syncToDrive(data);
-        alert('✅ Data synced to Google Drive!');
-    }
-
-    // Load Google APIs
-    function loadGoogleApis() {
-        // Load GAPI
-        const gapiScript = document.createElement('script');
-        gapiScript.src = 'https://apis.google.com/js/api.js';
-        gapiScript.onload = gapiLoaded;
-        document.head.appendChild(gapiScript);
-
-        // Load GIS
-        const gisScript = document.createElement('script');
-        gisScript.src = 'https://accounts.google.com/gsi/client';
-        gisScript.onload = gisLoaded;
-        document.head.appendChild(gisScript);
-    }
-
-    // ============================================================
-    // ==================== AUTHENTICATION ========================
-    // ============================================================
-
-    function handleLogin(e) {
+    async function handleLogin(e) {
         e.preventDefault();
-        const input = document.getElementById('pinInput');
-        const error = document.getElementById('loginError');
-        const entered = input.value.trim();
-
-        if (entered === DEFAULT_PIN) {
-            error.style.display = 'none';
-            document.getElementById('loginScreen').style.display = 'none';
-            document.getElementById('mainApp').classList.remove('hidden');
-
-            // Load data
-            dataCache = loadDataFromLocal();
-            renderClientList();
-            updateStatsAndUI();
-            populateExistingClientDropdown();
-
-            // Auto-connect to Drive if available
-            if (isDriveConnected) {
-                loadFromDrive();
-            }
-        } else {
-            error.style.display = 'block';
-            input.value = '';
-            input.focus();
-        }
+        const pw = el('loginPassword').value;
+        await withBusy(el('loginBtn'), 'Unlocking…', async () => {
+            try { await authReady; await afterLogin(await login(el('loginEmail').value, pw)); el('loginPassword').value = ''; }
+            catch (err) { if (err && err.need === 'recovery') { showAuth('recovery'); return; } fe('loginError', authMsg(err)); el('loginPassword').value = ''; }
+        });
     }
 
-    function togglePinVisibility() {
-        const input = document.getElementById('pinInput');
-        const show = document.getElementById('showPin');
-        input.type = show.checked ? 'text' : 'password';
+    async function handleSetup(e) {
+        e.preventDefault();
+        const email = norm(el('setupEmail').value), pw = el('setupPassword').value;
+        if (!email.includes('@')) return fe('setupError', '❌ Enter a valid email address.');
+        if (pw.length < MIN_PW) return fe('setupError', '❌ Password must be at least ' + MIN_PW + ' characters.');
+        if (pw !== el('setupConfirm').value) return fe('setupError', '❌ Passwords do not match.');
+        await withBusy(el('setupBtn'), 'Creating…', async () => {
+            try { await authReady; await auth.createUserWithEmailAndPassword(email, pw); await afterLogin(await login(email, pw)); }
+            catch (err) { fe('setupError', authMsg(err)); }
+        });
     }
 
-    function logout() {
-        if (confirm('Are you sure you want to logout?')) {
-            document.getElementById('mainApp').classList.add('hidden');
-            document.getElementById('loginScreen').style.display = 'flex';
-            document.getElementById('pinInput').value = '';
-            document.getElementById('loginError').style.display = 'none';
-            closeSettingsDropdown();
-        }
+    async function handleRecovery(e) {
+        e.preventDefault();
+        await withBusy(el('recoveryBtn'), 'Unlocking…', async () => {
+            let raw;
+            try { raw = await unseal(await kdf(normRec(el('recoveryKeyInput').value), unb64(keysDoc.saltRec)), keysDoc.rec); }
+            catch (err) { return fe('recoveryError', '❌ That recovery key is not correct.'); }
+            try {
+                Object.assign(keysDoc, await wrapPw(raw, pending.email, pending.pw));
+                await keyRef().set(keysDoc); await setDek(raw); pending = null;
+                await afterLogin({});
+            } catch (err) { fe('recoveryError', authMsg(err)); }
+        });
     }
 
-    // ============================================================
-    // ==================== SETTINGS DROPDOWN =====================
-    // ============================================================
+    function cancelRecovery() { pending = null; showAuth('login'); }
 
-    function toggleSettingsDropdown() {
-        const dropdown = document.getElementById('settingsDropdown');
-        dropdown.classList.toggle('active');
+    async function forgotPassword() {
+        const email = norm(el('loginEmail').value);
+        if (!email.includes('@')) return fe('loginError', '❌ Type your email above first, then tap Forgot password.');
+        try { await authReady; await auth.sendPasswordResetEmail(email); }
+        catch (err) { if (!/user-not-found/.test(err.code || '')) return fe('loginError', authMsg(err)); }
+        const info = el('loginInfo');
+        info.textContent = 'If an account exists for ' + email + ', a reset link is on its way. After resetting, sign in with the new password and enter your recovery key when asked.';
+        info.style.display = 'block'; el('loginError').style.display = 'none';
     }
 
-    function closeSettingsDropdown() {
-        document.getElementById('settingsDropdown').classList.remove('active');
+    function lockApp() {
+        if (unsubClients) { unsubClients(); unsubClients = null; }
+        dek = null; dekRaw = null; keysDoc = null; dataCache = null; lastJson = {}; pending = null;
+        document.querySelectorAll('.modal-overlay.active:not(#recKeyModal)').forEach(m => m.classList.remove('active'));
+        ['clientListContainer', 'recentList'].forEach(id => { const x = el(id); if (x) x.innerHTML = ''; });
+        showAuth('login');
+    }
+    function logout() { if (confirm('Lock the app?')) lockApp(); }
+    async function signOutAll() {
+        if (!confirm('Sign out of AdvanceNet on this device?')) return;
+        try { await syncChain; } catch (e) {}
+        lockApp(); uid = null; await auth.signOut(); showAuth('login');
     }
 
-    document.addEventListener('click', function(e) {
-        const dropdown = document.getElementById('settingsDropdown');
-        const btn = e.target.closest('.settings-dropdown');
-        if (!btn) {
-            dropdown.classList.remove('active');
-        }
+    document.addEventListener('visibilitychange', function () {
+        if (document.hidden) hiddenAt = Date.now();
+        else { if (hiddenAt && dek && Date.now() - hiddenAt > AUTO_LOCK_MS) lockApp(); hiddenAt = null; }
     });
+
+    // ---------------- account settings ----------------
+    async function handleChangePw(e) {
+        e.preventDefault();
+        const cur = el('cpCur').value, nx = el('cpNew').value;
+        if (nx.length < MIN_PW) return fe('cpMsg', '❌ New password must be at least ' + MIN_PW + ' characters.');
+        if (nx !== el('cpConf').value) return fe('cpMsg', '❌ New password and confirmation do not match.');
+        try {
+            const u = auth.currentUser;
+            await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email, cur));
+            await u.updatePassword(nx);
+            Object.assign(keysDoc, await wrapPw(dekRaw, u.email, nx));
+            await keyRef().set(keysDoc);
+            e.target.reset(); el('cpMsg').style.display = 'none'; alert('✅ Password updated.');
+        } catch (err) { fe('cpMsg', authMsg(err)); }
+    }
+
+    function showRecoveryKey(rec) {
+        return new Promise(res => {
+            el('recKeyText').textContent = rec; el('recKeySaved').checked = false; el('recKeyGo').disabled = true;
+            el('recKeyGo').onclick = () => { el('recKeyModal').classList.remove('active'); el('recKeyText').textContent = ''; res(); };
+            el('recKeyModal').classList.add('active');
+        });
+    }
+    function copyRecKey() { if (navigator.clipboard) navigator.clipboard.writeText(el('recKeyText').textContent).then(() => alert('Copied.')).catch(() => {}); }
+    async function regenRecovery() {
+        if (!confirm('Create a new recovery key? The old one will stop working.')) return;
+        const rec = newRecoveryKey();
+        try { Object.assign(keysDoc, await wrapRec(dekRaw, rec)); await keyRef().set(keysDoc); await showRecoveryKey(rec); }
+        catch (err) { alert(authMsg(err)); }
+    }
+
+    // ---------------- install as app (PWA) ----------------
+    let deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferredInstallPrompt = e; const b = el('installBtn'); if (b) b.style.display = ''; });
+    window.addEventListener('appinstalled', function () { deferredInstallPrompt = null; const b = el('installBtn'); if (b) b.style.display = 'none'; });
+    async function installApp() {
+        if (!deferredInstallPrompt) { alert('To install: open your browser menu and choose "Install app" or "Add to Home screen".'); return; }
+        deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice; deferredInstallPrompt = null; el('installBtn').style.display = 'none';
+    }
+    if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+        window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function (err) { console.warn('Service worker not registered:', err); }); });
+    }
 
     // ============================================================
     // ==================== BACKUP SYSTEM =========================
@@ -1770,7 +1807,7 @@
             const backup = {
                 data: data,
                 exportedAt: new Date().toISOString(),
-                version: '2.0',
+                version: '4.0',
                 clientCount: data.clients ? data.clients.length : 0,
                 deviceCount: data.clients ? data.clients.reduce((sum, c) => sum + (c.devices ? c.devices.length : 0), 0) : 0
             };
@@ -1779,7 +1816,7 @@
             const link = document.createElement('a');
             const date = new Date().toISOString().slice(0, 10);
             const time = new Date().toISOString().slice(11, 19).replace(/:/g, '-');
-            link.download = `BasicComms_Backup_${date}_${time}.json`;
+            link.download = `AdvanceNet_Backup_${date}_${time}.json`;
             link.href = URL.createObjectURL(blob);
             link.click();
             URL.revokeObjectURL(link.href);
@@ -1833,8 +1870,7 @@
     function clearAllData() {
         if (confirm('⚠️ Delete ALL data? This cannot be undone!')) {
             if (confirm('⚠️ FINAL WARNING: This will permanently delete everything. Continue?')) {
-                localStorage.removeItem(STORAGE_KEY);
-                dataCache = null;
+                saveData(getDefaultData());
                 alert('✅ All data cleared.');
                 renderClientList();
                 updateStatsAndUI();
@@ -1886,7 +1922,12 @@
             );
         }
 
-        filtered.sort((a, b) => a.name.localeCompare(b.name));
+        filtered = filtered.slice().sort((a, b) => {
+            let av = (a[sortField] || '').toString().toLowerCase();
+            let bv = (b[sortField] || '').toString().toLowerCase();
+            let cmp = av.localeCompare(bv);
+            return sortAsc ? cmp : -cmp;
+        });
 
         if (filtered.length === 0) {
             container.innerHTML = `
@@ -2032,7 +2073,7 @@
         const dropdown = document.getElementById('existingClientDropdown');
         const currentVal = dropdown.value;
         dropdown.innerHTML = '<option value="">-- Select a client --</option>';
-        data.clients.sort((a, b) => a.name.localeCompare(b.name)).forEach(c => {
+        data.clients.slice().sort((a, b) => a.name.localeCompare(b.name)).forEach(c => {
             const opt = document.createElement('option');
             opt.value = c.id;
             opt.textContent = `${c.name} (${c.phone})`;
@@ -2395,125 +2436,43 @@
     // ============================================================
 
     function generatePDF() {
-        if (!currentViewClientId) {
-            alert('No client selected!');
-            return;
-        }
-
-        const data = loadData();
-        const client = data.clients.find(c => c.id === currentViewClientId);
-        if (!client) {
-            alert('Client not found!');
-            return;
-        }
-
+        const client = currentViewClientId && loadData().clients.find(c => c.id === currentViewClientId);
+        if (!client) { alert('No client selected!'); return; }
         const devices = client.devices || [];
-        if (devices.length === 0) {
-            alert('This client has no devices to generate a PDF for.');
-            return;
-        }
+        if (!devices.length) { alert('This client has no devices to generate a PDF for.'); return; }
+        const digits = String(client.phone || '').replace(/\D/g, '');
+        if (digits.length < 4) { alert('Add a phone number with at least 4 digits to this client first. The last 4 digits are the PDF password.'); return; }
+        const jsPDFCtor = window.jspdf && window.jspdf.jsPDF;
+        if (!jsPDFCtor) { alert('The PDF tool could not load. Connect to the internet once and try again.'); return; }
 
-        const phone = client.phone.replace(/\D/g, '');
-        const pdfPassword = phone.slice(-4) || '1234';
-
-        let htmlContent = `
-            <div style="font-family: Arial, sans-serif; padding: 20px; max-width: 800px; margin: 0 auto;">
-                <div style="text-align: center; border-bottom: 2px solid #1a73e8; padding-bottom: 20px; margin-bottom: 20px;">
-                    <h1 style="color: #1a73e8; margin: 0;">🔷 Basic Communications</h1>
-                    <p style="color: #5f6368; margin: 5px 0 0 0;">Client Password Report</p>
-                </div>
-
-                <div style="background: #f0f2f5; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
-                    <h2 style="margin: 0 0 5px 0; font-size: 20px;">${escapeHtml(client.name)}</h2>
-                    <p style="margin: 2px 0;"><strong>📞 Phone:</strong> ${escapeHtml(client.phone)}</p>
-                    <p style="margin: 2px 0;"><strong>📍 Address:</strong> ${escapeHtml(client.address || 'Not provided')}</p>
-                    <p style="margin: 2px 0; font-size: 12px; color: #5f6368;">Generated: ${new Date().toLocaleString()}</p>
-                </div>
-
-                <div style="margin-bottom: 20px;">
-                    <h3 style="border-bottom: 1px solid #dadce0; padding-bottom: 8px;">📱 Devices & Passwords</h3>
-        `;
-
-        devices.forEach((d, index) => {
-            const typeLabels = { wifi: 'WiFi Network', camera: 'Camera System', laptop: 'Laptop' };
-            htmlContent += `
-                <div style="background: white; border: 1px solid #dadce0; border-radius: 8px; padding: 15px; margin-bottom: 12px;">
-                    <h4 style="margin: 0 0 8px 0; color: #1a73e8;">${typeLabels[d.type] || d.type} #${index + 1}</h4>
-            `;
-
-            if (d.type === 'wifi') {
-                htmlContent += `
-                    <p style="margin: 4px 0;"><strong>Network Name (SSID):</strong> ${escapeHtml(d.ssid || '—')}</p>
-                    <p style="margin: 4px 0;"><strong>Password:</strong> <span style="background: #f0f2f5; padding: 2px 10px; border-radius: 4px; font-family: monospace;">${escapeHtml(d.password || '—')}</span></p>
-                    <p style="margin: 4px 0;"><strong>Security:</strong> ${escapeHtml(d.security || 'WPA2')}</p>
-                `;
-            } else if (d.type === 'camera') {
-                htmlContent += `
-                    <p style="margin: 4px 0;"><strong>Model:</strong> ${escapeHtml(d.model || '—')}</p>
-                    <p style="margin: 4px 0;"><strong>IP Address:</strong> ${escapeHtml(d.ip || '—')}${d.port ? ':'+escapeHtml(d.port) : ''}</p>
-                    <p style="margin: 4px 0;"><strong>Location:</strong> ${escapeHtml(d.location || '—')}</p>
-                    <p style="margin: 4px 0;"><strong>Username:</strong> ${escapeHtml(d.username || '—')}</p>
-                    <p style="margin: 4px 0;"><strong>Password:</strong> <span style="background: #f0f2f5; padding: 2px 10px; border-radius: 4px; font-family: monospace;">${escapeHtml(d.password || '—')}</span></p>
-                `;
-            } else if (d.type === 'laptop') {
-                htmlContent += `
-                    <p style="margin: 4px 0;"><strong>Model:</strong> ${escapeHtml(d.model || '—')}</p>
-                    <p style="margin: 4px 0;"><strong>Serial Number:</strong> ${escapeHtml(d.serial || '—')}</p>
-                    <p style="margin: 4px 0;"><strong>OS:</strong> ${escapeHtml(d.os || '—')}</p>
-                    <p style="margin: 4px 0;"><strong>Username:</strong> ${escapeHtml(d.username || '—')}</p>
-                    <p style="margin: 4px 0;"><strong>Password:</strong> <span style="background: #f0f2f5; padding: 2px 10px; border-radius: 4px; font-family: monospace;">${escapeHtml(d.password || '—')}</span></p>
-                `;
-            }
-
-            htmlContent += `</div>`;
+        const pw = digits.slice(-4);
+        const owner = Array.from(rnd(16)).map(b => b.toString(16).padStart(2, '0')).join('');
+        const doc = new jsPDFCtor({ unit: 'pt', format: 'a4', encryption: { userPassword: pw, ownerPassword: owner, userPermissions: ['print'] } });
+        const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), M = 48;
+        const footer = () => { doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(120, 130, 150); doc.text('Confidential. Contains passwords. AdvanceNet', M, H - 28); };
+        doc.setFillColor(8, 18, 38); doc.rect(0, 0, W, 90, 'F');
+        doc.setFillColor(56, 189, 248); doc.rect(0, 90, W, 3, 'F');
+        doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(24); doc.text('AdvanceNet', M, 52);
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(11); doc.setTextColor(170, 195, 235); doc.text('Client password report', M, 72);
+        let y = 128;
+        doc.setTextColor(20, 30, 50); doc.setFont('helvetica', 'bold'); doc.setFontSize(16); doc.text(String(client.name || 'Client'), M, y); y += 20;
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(10.5); doc.setTextColor(90, 100, 120);
+        [['Phone', client.phone], ['Address', client.address], ['Generated', new Date().toLocaleString()]].forEach(r => { if (r[1]) { doc.text(r[0] + ': ' + r[1], M, y); y += 15; } });
+        y += 12;
+        devices.forEach(d => {
+            const rows = Object.entries(d).filter(([k, v]) => k !== 'type' && v);
+            if (y + 40 + rows.length * 16 > H - 60) { footer(); doc.addPage(); y = 56; }
+            doc.setFillColor(232, 240, 255); doc.roundedRect(M, y, W - 2 * M, 26, 5, 5, 'F');
+            doc.setFont('helvetica', 'bold'); doc.setFontSize(12); doc.setTextColor(15, 40, 90); doc.text(String(d.type || 'device').toUpperCase(), M + 12, y + 17); y += 44;
+            rows.forEach(([k, v]) => {
+                doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(110, 120, 140); doc.text(k.charAt(0).toUpperCase() + k.slice(1), M + 12, y);
+                doc.setFont('courier', 'bold'); doc.setFontSize(11); doc.setTextColor(20, 30, 50); doc.text(String(v), M + 120, y); y += 16;
+            });
+            y += 14;
         });
-
-        htmlContent += `
-                </div>
-                <div style="text-align: center; font-size: 12px; color: #5f6368; border-top: 1px solid #dadce0; padding-top: 15px; margin-top: 20px;">
-                    <p style="margin: 0;">This document is confidential and contains sensitive password information.</p>
-                    <p style="margin: 0;">Basic Communications - Client Management System</p>
-                </div>
-            </div>
-        `;
-
-        const printWindow = window.open('', '_blank', 'width=800,height=600');
-        if (!printWindow) {
-            alert('Please allow popups to generate the PDF.');
-            return;
-        }
-
-        printWindow.document.write(`
-            <!DOCTYPE html>
-            <html>
-            <head>
-                <title>Basic Communications - ${client.name}</title>
-                <style>
-                    body { margin: 0; padding: 20px; background: white; font-family: Arial, sans-serif; }
-                    @media print {
-                        body { padding: 10px; }
-                    }
-                </style>
-            </head>
-            <body>
-                ${htmlContent}
-                <script>
-                    setTimeout(function() {
-                        window.print();
-                        window.onafterprint = function() {
-                            window.close();
-                        };
-                        setTimeout(function() {
-                            window.close();
-                        }, 30000);
-                    }, 500);
-                <\/script>
-            </body>
-            </html>
-        `);
-        printWindow.document.close();
-
-        alert(`📄 PDF will open in a new window.\n\n🔒 PDF Password: ${pdfPassword}\n(Last 4 digits of phone number)`);
+        footer();
+        doc.save('AdvanceNet_' + String(client.name || 'client').replace(/[^a-z0-9]+/gi, '_') + '.pdf');
+        alert('📄 PDF saved.\n\n🔒 Password to open it: ' + pw + '\n(last 4 digits of the client phone number)');
     }
 
     // ============================================================
@@ -2522,14 +2481,14 @@
 
     function toggleDarkMode() {
         document.body.classList.toggle('dark-mode');
-        const btn = document.querySelector('.header-actions .btn-secondary:first-child');
+        const btn = document.getElementById('darkModeBtn');
         btn.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
         localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
     }
 
     if (localStorage.getItem('darkMode') === 'true') {
         document.body.classList.add('dark-mode');
-        const btn = document.querySelector('.header-actions .btn-secondary:first-child');
+        const btn = document.getElementById('darkModeBtn');
         if (btn) btn.textContent = '☀️';
     }
 
@@ -2551,14 +2510,10 @@
             }
         }
         if (e.key === 'Escape') {
-            document.querySelectorAll('.modal-overlay.active').forEach(el => {
+            document.querySelectorAll('.modal-overlay.active:not(#recKeyModal)').forEach(el => {
                 el.classList.remove('active');
             });
             closeSettingsDropdown();
-        }
-        if (e.key === 's' && (e.ctrlKey || e.metaKey)) {
-            e.preventDefault();
-            syncWithDrive();
         }
     });
 
@@ -2567,18 +2522,16 @@
     // ============================================================
 
     document.addEventListener('DOMContentLoaded', function() {
-        document.getElementById('pinInput').focus();
-        console.log('🔷 Basic Communications Client Manager v2.0 (Google Drive Sync)');
-        console.log('📁 Data stored in localStorage + Google Drive backup');
-        console.log('🔑 Default PIN: 1234');
-        console.log('💡 Keyboard shortcuts: Ctrl+N (New), Ctrl+F (Search), Ctrl+S (Sync)');
-        console.log('📄 PDF generation available in client view');
-
-        // Load Google APIs
-        loadGoogleApis();
-
-        // Initialize data
-        dataCache = loadDataFromLocal();
+        if (!CONFIGURED || !window.crypto || !crypto.subtle) {
+            el('authSubtitle').textContent = 'Setup needed';
+            fe('configError', !CONFIGURED ? '⚙️ Add your Firebase details to firebase-config.js, then reload. (Or check the internet connection: Firebase did not load.)' : '❌ Open this page over HTTPS so the browser can encrypt your data.');
+            return;
+        }
+        firebase.initializeApp(CFG);
+        auth = firebase.auth(); db = firebase.firestore();
+        db.enablePersistence({ synchronizeTabs: true }).catch(function (e) { console.warn('Offline cache unavailable:', e.code); });
+        auth.onAuthStateChanged(function (u) { authReadyResolve(); if (u && !dek && !el('loginEmail').value) el('loginEmail').value = u.email; });
+        showAuth('login');
     });
     </script>
 
